@@ -180,11 +180,13 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
    3. HERO
    --------------------------------------------------------------------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
-.hero__media, .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__video { object-fit: cover; }
+.hero__media, .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__img { object-fit: cover; object-position: 60% 50%; animation: hero-zoom 24s var(--ease) infinite alternate; }
+/* Ảnh tĩnh nhưng phóng chậm để có cảm giác chuyển động */
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 .hero__media::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.1) 45%, rgba(10,10,10,0) 70%);
+  background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.55) 28%, rgba(10,10,10,0.1) 55%, rgba(10,10,10,0) 70%);
 }
 .hero__content {
   position: absolute; left: 0; right: 0; bottom: 9vh; z-index: 1;
@@ -194,16 +196,12 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
 .slogan__line {
   font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(17px, 2.6vw, 28px); letter-spacing: 0.42em; margin-right: -0.42em; /* bù khoảng giãn sau chữ cuối để căn giữa thẳng */
-  color: var(--text-ivory);
+  color: var(--text-ivory); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
 }
 /* Mobile: nút video banner lên góc trên */
 @media (max-width: 767px) {
   .banner .banner__controls { top: 20px; bottom: auto; }
 }
-.hero__pause { position: absolute; left: var(--gutter); bottom: 24px; z-index: 1; width: 34px; padding: 0; }
-.hero__pause .i-play { display: none; }
-.hero__pause[aria-pressed="true"] .i-play { display: block; }
-.hero__pause[aria-pressed="true"] .i-pause { display: none; }
 
 /* ---------------------------------------------------------------------
    4. KHÁM PHÁ DANH MỤC – hai cột so le (trang chủ)
@@ -322,14 +320,7 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
 .banner + .banner { margin-top: 2px; }
 .banner__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 2s var(--ease); }
 .banner:hover .banner__media { transform: scale(1.02); }
-.banner__media--story { object-position: 62% 50%; }   /* giữ vòng ngọc trong khung khi màn hình hẹp */
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.6), transparent 40%); pointer-events: none; }
-/* Khung đen chuyển màu ở 4 mép (vẫn hiện dù ảnh bị cắt theo khổ màn hình) */
-.banner--fade::after {
-  background:
-    linear-gradient(to bottom, var(--bg-main) 0%, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 70%, var(--bg-main) 100%),
-    linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0) 16%, rgba(10,10,10,0) 84%, rgba(10,10,10,0.85) 100%);
-}
 .banner__caption { position: absolute; z-index: 1; left: var(--gutter); bottom: 48px; }
 .banner--right .banner__caption { left: auto; right: var(--gutter); }
 .banner__controls { position: absolute; z-index: 2; left: var(--gutter); bottom: 44px; display: flex; gap: 8px; }
