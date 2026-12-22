@@ -37,6 +37,7 @@
 
   /* Khoảng cách & chuyển động */
   --container: 1360px;
+  --container-wide: 1760px;
   --gutter: 20px;
   --section-space: 80px;
   --header-h: 64px;
@@ -70,6 +71,7 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
 .skip-link:focus { top: 12px; }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.container--wide { max-width: var(--container-wide); }   /* khối cần rộng hơn, VD "Khám phá" */
 .section { padding-block: var(--section-space); }
 .mono { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
 .muted { color: var(--text-muted); }
@@ -212,15 +214,15 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
 .showcase__eyebrow { color: var(--jade-400); margin-bottom: 16px; }
 .showcase__lead { margin: 18px 0 28px; color: var(--text-muted); line-height: 1.75; }
 .showcase__grid {
-  --offset: calc(75% + 36px); --gap: 12px;   /* ≈ nửa ô */
+  --offset: calc(62.5% + 52px); --gap: 12px;   /* ≈ nửa ô: ảnh 4:5 = 125% bề rộng, nửa = 62.5% + nửa thanh nhãn */
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start;
 }
 .showcase__col { display: grid; gap: var(--gap); }
 .showcase__col--offset { padding-top: var(--offset); }   /* % tính theo bề rộng cột */
 
-.show-card { display: block; background: var(--bg-elevated); transition: box-shadow 0.5s var(--ease), opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.show-card { display: block; overflow: hidden; border-radius: var(--card-radius, 12px); background: var(--bg-elevated); transition: box-shadow 0.5s var(--ease), opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .show-card:hover, .show-card:focus-visible { box-shadow: var(--glow); }
-.show-card__media { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--bg-main); }
+.show-card__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-main); }
 .show-card__media img {
   width: 100%; height: 100%; object-fit: cover; filter: brightness(0.82);
   transition: transform 1.2s var(--ease), filter 0.6s var(--ease);
@@ -320,7 +322,14 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-h) - 20px); }
 .banner + .banner { margin-top: 2px; }
 .banner__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 2s var(--ease); }
 .banner:hover .banner__media { transform: scale(1.02); }
+.banner__media--story { object-position: 62% 50%; }   /* giữ vòng ngọc trong khung khi màn hình hẹp */
 .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.6), transparent 40%); pointer-events: none; }
+/* Khung đen chuyển màu ở 4 mép (vẫn hiện dù ảnh bị cắt theo khổ màn hình) */
+.banner--fade::after {
+  background:
+    linear-gradient(to bottom, var(--bg-main) 0%, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 70%, var(--bg-main) 100%),
+    linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0) 16%, rgba(10,10,10,0) 84%, rgba(10,10,10,0.85) 100%);
+}
 .banner__caption { position: absolute; z-index: 1; left: var(--gutter); bottom: 48px; }
 .banner--right .banner__caption { left: auto; right: var(--gutter); }
 .banner__controls { position: absolute; z-index: 2; left: var(--gutter); bottom: 44px; display: flex; gap: 8px; }
@@ -617,9 +626,9 @@ body.has-cookie .float-zalo { display: none; } /* mobile: ẩn khi hộp cookie 
 
 
   .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 72px 28px; }
-  .showcase__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 80px; align-items: start; }
+  .showcase__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 40px; align-items: start; }
   .showcase__intro { position: sticky; top: calc(var(--header-h) + 56px); }
-  .showcase__grid { --gap: 28px; }
+  .showcase__grid { --gap: 28px; --card-radius: 16px; }
   .tier__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 48px; }
   .tier__title-wrap, .tier__desc { grid-column: 1; }
   .tier__price { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; text-align: right; }

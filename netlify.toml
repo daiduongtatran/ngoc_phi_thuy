@@ -1,0 +1,10 @@
+# Cấu hình Netlify – web tĩnh, không cần build
+[build]
+  publish = "."
+  command = ""
+
+# Ảnh / video ít đổi: cho trình duyệt lưu tạm 7 ngày để tải nhanh hơn
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
