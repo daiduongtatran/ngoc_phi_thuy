@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sản phẩm – An Ngọc Các</title>
+  <meta name="description" content="Trang sức ngọc phỉ thúy An Ngọc Các theo danh mục và phân khúc, kèm giá tham khảo.">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+
+  <!-- Font: Cormorant Garamond (tiêu đề), Be Vietnam Pro (nội dung), Roboto Mono (nhãn kỹ thuật) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <!-- =================================================================
+       1. HEADER (trong suốt trên hero, đổi nền đen mờ khi cuộn)
+       ================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <!-- Trái: menu (mobile) + tìm kiếm -->
+      <div class="header-bar__left">
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+        <button class="icon-btn search-toggle" type="button" aria-expanded="false" aria-controls="header-search" aria-label="Mở ô tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        </button>
+        <form class="header-search" id="header-search" role="search" action="#products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <label class="visually-hidden" for="search-input">Tìm sản phẩm</label>
+          <input id="search-input" type="search" placeholder="Tìm kiếm" autocomplete="off">
+        </form>
+      </div>
+
+      <!-- Giữa: logo -->
+      <a class="brand" href="index.html" aria-label="An Ngọc Các – về trang chủ">
+        <img class="brand__logo" src="assets/brand/logo-white.png" alt="An Ngọc Các">
+      </a>
+
+      <!-- Phải: yêu thích + liên hệ -->
+      <div class="header-bar__right">
+        <a class="icon-btn" href="#" aria-label="Danh sách yêu thích">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+        </a>
+        <button class="icon-btn" type="button" data-open-consult aria-label="Liên hệ tư vấn qua Zalo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== MENU CHÍNH + MEGA MENU (desktop) =====
+         Thêm/sửa mục con ngay trong từng khối .mega. Menu mobile được JS
+         tự dựng lại từ đây nên chỉ cần sửa một chỗ. -->
+    <nav class="main-nav" aria-label="Menu chính">
+      <ul class="main-nav__list">
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-1">Vòng tay</button>
+          <div class="mega" id="mega-1">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="danh-muc.html?loai=vong-tay">Vòng bản tròn</a></li>
+                  <li><a href="danh-muc.html?loai=vong-tay">Vòng bản dẹt</a></li>
+                  <li><a href="danh-muc.html?loai=vong-tay">Vòng trẻ em</a></li>
+                </ul>
+                <div>
+                  <p class="mega__heading">Theo màu</p>
+                  <ul class="mega__list">
+                    <li><a href="danh-muc.html?loai=vong-tay">Xanh lý</a></li>
+                    <li><a href="danh-muc.html?loai=vong-tay">Xanh táo</a></li>
+                    <li><a href="danh-muc.html?loai=vong-tay">Lục bảo</a></li>
+                  </ul>
+                </div>
+                <a class="mega__all" href="danh-muc.html?loai=vong-tay">Xem tất cả</a>
+              </div>
+              <a class="mega__feature" href="danh-muc.html?loai=vong-tay">
+                <img src="assets/images/product-01-main.jpg" alt="Vòng tay phỉ thúy lục bảo" loading="lazy">
+                <span class="mono">Nổi bật · ANC-001</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-2">Vòng cổ &amp; mặt dây</button>
+          <div class="mega" id="mega-2">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="danh-muc.html?loai=mat-day">Phật Di Lặc</a></li>
+                  <li><a href="danh-muc.html?loai=mat-day">Quan Âm</a></li>
+                  <li><a href="danh-muc.html?loai=mat-day">Hồ lô</a></li>
+                  <li><a href="danh-muc.html?loai=mat-day">Bình an khấu</a></li>
+                </ul>
+                <a class="mega__all" href="danh-muc.html?loai=mat-day">Xem tất cả</a>
+              </div>
+              <a class="mega__feature" href="danh-muc.html?loai=mat-day">
+                <img src="assets/images/product-03-main.jpg" alt="Mặt dây ngọc đen chạm hổ" loading="lazy">
+                <span class="mono">Nổi bật · ANC-003</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-3">Nhẫn</button>
+          <div class="mega" id="mega-3">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="danh-muc.html?loai=nhan">Nhẫn yên ngựa</a></li>
+                  <li><a href="danh-muc.html?loai=nhan">Nhẫn trứng</a></li>
+                  <li><a href="danh-muc.html?loai=nhan">Nhẫn bản</a></li>
+                </ul>
+                <a class="mega__all" href="danh-muc.html?loai=nhan">Xem tất cả</a>
+              </div>
+              <a class="mega__feature" href="danh-muc.html?loai=nhan">
+                <img src="assets/images/product-04-main.jpg" alt="Nhẫn phỉ thúy lục hoàng gia" loading="lazy">
+                <span class="mono">Nổi bật · ANC-004</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-4">Bông tai</button>
+          <div class="mega" id="mega-4">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="danh-muc.html?loai=bong-tai">Giọt nước</a></li>
+                  <li><a href="danh-muc.html?loai=bong-tai">Tròn</a></li>
+                  <li><a href="danh-muc.html?loai=bong-tai">Dáng dài</a></li>
+                </ul>
+                <a class="mega__all" href="danh-muc.html?loai=bong-tai">Xem tất cả</a>
+              </div>
+              <a class="mega__feature" href="danh-muc.html?loai=bong-tai">
+                <img src="assets/images/product-05-main.jpg" alt="Bông tai đồng điếu hoa san hô" loading="lazy">
+                <span class="mono">Nổi bật · ANC-005</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-5">Bộ sưu tập</button>
+          <div class="mega" id="mega-5">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="danh-muc.html?tier=cao-cap">Thượng hạng</a></li>
+                  <li><a href="danh-muc.html">Mới về</a></li>
+                  <li><a href="danh-muc.html?tier=pho-thong">Quà tặng</a></li>
+                </ul>
+                <a class="mega__all" href="danh-muc.html">Xem tất cả</a>
+              </div>
+              <a class="mega__feature" href="danh-muc.html?tier=cao-cap">
+                <img src="assets/images/category-05.jpg" alt="Bộ sưu tập thượng hạng" loading="lazy">
+                <span class="mono">Bộ sưu tập thượng hạng</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-6">Kiến thức ngọc</button>
+          <div class="mega" id="mega-6">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="#">Phân biệt ngọc loại A, B, C</a></li>
+                  <li><a href="index.html#guide">Cách đo ni tay</a></li>
+                  <li><a href="#">Bảo quản ngọc</a></li>
+                  <li><a href="#">Đọc giấy kiểm định</a></li>
+                </ul>
+              </div>
+              <a class="mega__feature" href="index.html#story">
+                <img src="assets/images/banner-01.jpg" alt="Vân ngọc dưới đèn soi" loading="lazy">
+                <span class="mono">Câu chuyện một viên ngọc</span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="main-nav__item">
+          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="mega-7">Về An Ngọc Các</button>
+          <div class="mega" id="mega-7">
+            <div class="mega__inner">
+              <div class="mega__cols">
+                <ul class="mega__list">
+                  <li><a href="index.html#story">Câu chuyện</a></li>
+                  <li><a href="#">Cửa hàng</a></li>
+                  <li><a href="#">Tuyển dụng</a></li>
+                  <li><a href="#" data-open-consult>Liên hệ</a></li>
+                </ul>
+              </div>
+              <a class="mega__feature" href="index.html#story">
+                <img src="assets/images/banner-02-poster.jpg" alt="Nhẫn phỉ thúy đeo trên tay" loading="lazy">
+                <span class="mono">An ngọc tại tâm</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page-category">
+
+    <!-- =================================================================
+         1. ĐẦU TRANG DANH MỤC – ảnh, tên, mô tả (JS điền theo ?loai=)
+         ================================================================= -->
+    <section class="cat-hero" aria-labelledby="cat-title">
+      <img class="cat-hero__img" id="cat-hero-img" src="assets/images/category-05.jpg" alt="" width="900" height="1350">
+      <div class="container cat-hero__content">
+        <nav class="crumbs mono" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span>
+          <a href="index.html#explore">Danh mục</a><span aria-hidden="true">/</span>
+          <span id="cat-crumb" aria-current="page">Toàn bộ sản phẩm</span>
+        </nav>
+        <h1 class="cat-hero__title" id="cat-title">Toàn bộ sản phẩm</h1>
+        <p class="cat-hero__desc" id="cat-desc"></p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. DANH SÁCH THEO PHÂN KHÚC
+         Tab danh mục, chip phân khúc và các khối phân khúc do js/category.js dựng
+         từ CATEGORIES / TIERS / PRODUCTS trong data/products.js.
+         ================================================================= -->
+    <section class="listing" id="listing" aria-label="Sản phẩm" data-search-target>
+      <div class="container">
+        <div class="filters cat-tabs" id="cat-tabs" role="group" aria-label="Chọn danh mục"></div>
+
+        <div class="toolbar">
+          <div class="toolbar__group">
+            <span class="toolbar__label mono" id="tier-label">Phân khúc</span>
+            <div class="chips" id="tier-chips" role="group" aria-labelledby="tier-label"></div>
+          </div>
+          <div class="toolbar__group">
+            <span class="toolbar__label mono" id="sort-label">Sắp xếp giá</span>
+            <div class="chips" role="group" aria-labelledby="sort-label">
+              <button class="chip" type="button" data-sort="default" aria-pressed="true">Mặc định</button>
+              <button class="chip" type="button" data-sort="asc" aria-pressed="false">Thấp → cao</button>
+              <button class="chip" type="button" data-sort="desc" aria-pressed="false">Cao → thấp</button>
+            </div>
+          </div>
+        </div>
+        <p class="products__status mono" id="listing-status" aria-live="polite"></p>
+
+        <div id="tier-sections"></div>
+
+        <p class="listing__note">Giá trên trang là <strong>giá tham khảo</strong>: mỗi viên ngọc tự nhiên là duy nhất nên giá thực tế phụ thuộc màu, độ trong và kích thước. Bấm <button class="link-inline" type="button" data-open-consult>Tư vấn</button> để được báo giá chính xác.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       7. FOOTER
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <nav class="footer-col" aria-label="Dịch vụ">
+          <h2 class="footer-col__title">Dịch vụ</h2>
+          <ul><li><a href="#">Tư vấn size</a></li><li><a href="#">Bảo quản ngọc</a></li><li><a href="#">Kiểm định</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Đơn hàng">
+          <h2 class="footer-col__title">Đơn hàng</h2>
+          <ul><li><a href="#">Thanh toán</a></li><li><a href="#">Vận chuyển</a></li><li><a href="#">Đổi trả</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Về An Ngọc Các">
+          <h2 class="footer-col__title">Về An Ngọc Các</h2>
+          <ul><li><a href="index.html#story">Câu chuyện</a></li><li><a href="#">Cửa hàng</a></li><li><a href="#">Tuyển dụng</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Chính sách">
+          <h2 class="footer-col__title">Chính sách</h2>
+          <ul><li><a href="#">Bảo hành</a></li><li><a href="#">Bảo mật</a></li><li><a href="#">Điều khoản</a></li></ul>
+        </nav>
+        <div class="footer-col footer-col--news">
+          <h2 class="footer-col__title">Nhận tin</h2>
+          <p class="muted">Nhận thông tin bộ sưu tập mới và ưu đãi dành riêng.</p>
+          <form class="newsletter" id="newsletter-form" novalidate>
+            <label class="visually-hidden" for="newsletter-email">Email của bạn</label>
+            <input id="newsletter-email" type="email" placeholder="Email của bạn" required autocomplete="email">
+            <button class="link-mono" type="submit">Đăng ký</button>
+          </form>
+          <p class="newsletter__msg mono" id="newsletter-msg" aria-live="polite"></p>
+          <!-- Mạng xã hội: thay href bằng link thật -->
+          <ul class="socials" aria-label="Mạng xã hội">
+            <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a></li>
+            <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.5 2.8 2.3 4.5 5 4.7"/></svg></a></li>
+            <li><a href="#" aria-label="Zalo"><span class="socials__text">Zalo</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <address class="mono">Số 00 Đường Placeholder, Quận 1, TP. Hồ Chí Minh · Hotline 0900 000 000</address>
+        <p class="mono">© <span id="year">2026</span> An Ngọc Các</p>
+      </div>
+    </div>
+    <div class="footer-logo">
+      <img src="assets/brand/logo-full-white.png" alt="An Ngọc Các – An ngọc tại tâm, phúc ngọc tại mệnh" loading="lazy">
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       8. LỚP PHỦ
+       ================================================================= -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- 8a. Menu mobile (JS dựng nội dung từ menu chính) -->
+  <nav class="drawer drawer--left" id="mobile-nav" aria-label="Menu" aria-hidden="true" inert>
+    <div class="drawer__head">
+      <span class="mono drawer__label">Menu</span>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__list" id="mobile-nav-list"></ul>
+  </nav>
+
+  <!-- 8b. Panel tư vấn (trượt từ phải) -->
+  <aside class="drawer drawer--right" id="consult" role="dialog" aria-modal="true" aria-labelledby="consult-title" aria-hidden="true" inert>
+    <div class="drawer__head">
+      <h2 class="mono drawer__label" id="consult-title">Tư vấn cùng An Ngọc Các</h2>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Đóng panel tư vấn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="consult__product" id="consult-product" hidden>
+      <img src="" alt="" id="consult-img">
+      <div>
+        <p class="consult__name" id="consult-name"></p>
+        <p class="mono muted" id="consult-code"></p>
+      </div>
+    </div>
+    <p class="muted consult__intro">Chuyên viên của An Ngọc Các sẵn sàng giải đáp về chất ngọc, kích thước và giấy kiểm định.</p>
+    <!-- TODO: thay link Zalo / số hotline / trang đặt lịch -->
+    <div class="consult__actions">
+      <a class="btn btn--solid" href="#" id="consult-zalo">Nhắn Zalo</a>
+      <a class="btn btn--line" href="tel:0900000000">Gọi hotline</a>
+      <a class="link-mono" href="#">Đặt lịch xem ngọc trực tiếp</a>
+    </div>
+  </aside>
+
+  <!-- 8c. Lightbox gallery -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__backdrop" data-lb-close></div>
+    <div class="lightbox__panel">
+      <div class="lightbox__head">
+        <h2 class="lightbox__title" id="lightbox-title"></h2>
+        <span class="mono lightbox__count" aria-live="polite"></span>
+        <button class="icon-btn" type="button" data-lb-close aria-label="Đóng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <figure class="lightbox__stage">
+        <img class="lightbox__img" src="" alt="">
+        <figcaption class="mono lightbox__caption"></figcaption>
+        <button class="icon-btn icon-btn--line lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Ảnh trước">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--line lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Ảnh tiếp theo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </figure>
+      <div class="lightbox__thumbs" role="group" aria-label="Chọn ảnh"></div>
+    </div>
+  </div>
+
+  <!-- 8d. Thông báo nhỏ (góc trên phải) -->
+  <div class="notice" id="notice" role="status" hidden>
+    <p><span class="mono notice__label">Ưu đãi tháng này</span>Tặng hộp gỗ và giấy kiểm định cho mọi vòng tay (nội dung placeholder).</p>
+    <button class="icon-btn" type="button" id="notice-close" aria-label="Đóng thông báo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- 8e. Banner cookie (lựa chọn lưu trong localStorage) -->
+  <section class="cookie" id="cookie" aria-labelledby="cookie-title" hidden>
+    <h2 class="mono cookie__title" id="cookie-title">Cookie</h2>
+    <p>Chúng tôi dùng cookie để ghi nhớ lựa chọn của bạn và cải thiện trải nghiệm (nội dung placeholder).</p>
+    <div class="cookie__actions">
+      <button class="btn btn--line" type="button" data-cookie="declined">Từ chối</button>
+      <button class="btn btn--solid" type="button" data-cookie="accepted">Đồng ý</button>
+    </div>
+  </section>
+
+  <!-- 8f. Nút liên hệ nổi (mở panel tư vấn) -->
+  <button class="float-zalo" type="button" data-open-consult aria-label="Tư vấn qua Zalo">
+    <span aria-hidden="true">Zalo</span>
+  </button>
+
+  <script src="data/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/category.js"></script>
+</body>
+</html>
