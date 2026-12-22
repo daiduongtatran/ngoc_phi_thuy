@@ -1,0 +1,27 @@
+# File rác của hệ điều hành
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Trình soạn thảo
+.vscode/
+.idea/
+*.swp
+
+# Python (tools/tach_logo.py)
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Netlify (nếu sau này dùng)
+node_modules/
+.netlify/
+
+# Bí mật & biến môi trường – KHÔNG đưa lên GitHub
+.env
+.env.*
+
+# File tạm, bản xem trước khi tách logo
+*.tmp
+*.log
+*-preview.png
